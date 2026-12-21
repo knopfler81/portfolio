@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Nelly Duclos, monteuse vidéo. Montage à distance pour les créateurs de contenu, les marques et les entreprises.">
+  <title>Nelly Duclos — Montage vidéo</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="projets.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="header">
+    <div class="shell nav">
+      <a class="wordmark" href="#accueil" aria-label="Nelly Duclos, accueil">nelly<span>.</span>duclos</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#realisations">Réalisations</a><a href="#prestations">Prestations</a><a href="#apropos">À propos</a><a href="#contact" class="nav-contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="accueil">
+      <div class="hero-main">
+        <div class="hero-name">NELLY DUCLOS</div>
+        <h1>Montage<br><span>vidéo.</span></h1>
+        <div class="hero-bottom">
+          <p>Je donne du rythme, du sens et de l’impact à vos images. Montage à distance pour les créateurs, les marques et les entreprises.</p>
+          <a class="button" href="#realisations">Voir mes réalisations</a>
+        </div>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="frame"><div class="frame-inner"><div class="cut cut-one"></div><div class="cut cut-two"></div><div class="cut cut-three"></div><div class="playhead"></div></div></div>
+        <div class="timeline"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="timeline secondary"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+    <section class="section shell" id="realisations">
+      <div class="section-head"><h2>Réalisations<span>.</span></h2><p>Une sélection de montages et de projets créatifs.</p></div>
+      <div class="filters" id="filters" aria-label="Filtrer les réalisations"></div>
+      <p class="sr-only" id="result-count" aria-live="polite"></p>
+      <div class="projects" id="projects"></div>
+      <noscript>Activez JavaScript pour consulter les réalisations.</noscript>
+    </section>
+    <section class="section shell" id="prestations">
+      <div class="section-head"><h2>Prestations<span>.</span></h2><p>Des vidéos pensées pour le support, le public et le message.</p></div>
+      <div class="services">
+        <article><h3>Réseaux sociaux</h3><p>Reels, Shorts, TikTok : du rythme, des accroches et des sous-titres adaptés.</p></article>
+        <article><h3>Vidéos promotionnelles</h3><p>Présentations de marques, commerces, associations, événements et produits.</p></article>
+        <article><h3>Interviews & reportages</h3><p>Une narration structurée, des plans de coupe et un montage au service du propos.</p></article>
+        <article><h3>Motion design</h3><p>Animations de titres, habillage graphique et transitions adaptées à chaque univers.</p></article>
+      </div>
+      <div class="method">
+        <h3>Comment on travaille ensemble</h3>
+        <ol><li><strong>Le brief</strong><span>Vos objectifs, votre format, votre univers.</span></li><li><strong>Les rushs</strong><span>Vous partagez vos fichiers à distance.</span></li><li><strong>Le montage</strong><span>Une première version et des retours.</span></li><li><strong>La livraison</strong><span>Votre vidéo prête à être diffusée.</span></li></ol>
+      </div>
+    </section>
+    <section class="section shell about" id="apropos">
+      <h2>À propos<span>.</span></h2>
+      <div><p class="lead">Je suis Nelly, monteuse vidéo.</p><p>J’aime construire une histoire à partir d’images, trouver le bon rythme et créer un montage qui respecte l’identité de chaque projet.</p><p>Mon approche mêle narration, montage, habillage visuel et travail du son. Je travaille à distance, en France et à l’international.</p><p class="tools">Premiere Pro · After Effects</p></div>
+    </section>
+    <section class="contact shell" id="contact">
+      <div><h2>Parlons de<br>votre projet<span>.</span></h2><p>Chaque vidéo est différente. Décrivez-moi vos besoins pour obtenir un devis personnalisé.</p></div>
+      <div class="contact-links" id="contact-links"></div>
+    </section>
+  </main>
+  <footer class="shell footer"><a class="wordmark" href="#accueil">nelly<span>.</span>duclos</a><span>Portfolio — Nelly Duclos</span><div id="social-links"></div></footer>
+  <dialog id="video-dialog" aria-labelledby="video-title">
+    <div class="dialog-header"><h2 id="video-title"></h2><button id="close-video" aria-label="Fermer la vidéo">Fermer ×</button></div>
+    <div id="video-player"></div><p id="video-description"></p>
+    <a id="video-external" target="_blank" rel="noopener noreferrer">Ouvrir sur la plateforme</a>
+  </dialog>
+</body>
+</html>
