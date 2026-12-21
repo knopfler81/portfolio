@@ -9,9 +9,16 @@ const portfolio = {
   facebook: "",
   linkedin: "",
   projects: [
-    { title: "Cabesto Montagne", category: "Promotionnel", description: "Du magasin au terrain : une vidéo dédiée aux activités outdoor.", image: "", video: "" },
-    { title: "Authentik Boxing Club", category: "Promotionnel", description: "Présentation du club et de l’énergie des entraînements.", image: "", video: "" },
-    { title: "Mine de Bouillé", category: "Documentaire", description: "Exploration et découverte du patrimoine minier.", image: "", video: "https://www.youtube.com/watch?v=HC_RfkPQ1bY" },
-    { title: "Aventure Verticale", category: "UGC / Produit", description: "Présentation d’un kit de spéléologie de 15 litres à travers des situations concrètes.", image: "", video: "" }
+    { title: "Cabesto Montagne", category: "Promotionnel", description: "Du magasin au terrain : une vidéo dédiée aux activités outdoor.", image: "images/cabesto.png", video: "https://youtu.be/X-KzLh9SzrE" },
+    { title: "Authentik Boxing Club", category: "Promotionnel", description: "Présentation du club et de l’énergie des entraînements.", image: "images/authentik.png", video: "https://youtu.be/n_NIMCg1ezM" },
+    { title: "Femmes Spéléo", category: "After Movie", description: "Un montage immersif pour retranscrire l’ambiance, l’esprit collectif et les moments forts d’un événement sportif.", image: "images/femmes-speleo.webp", video: "https://youtu.be/HC_RfkPQ1bY" },
+    { title: "Aventure Verticale", category: "UGC / Produit", description: "Présentation d’un kit de spéléologie de 15 litres à travers des situations concrètes.", image: "images/kit.png", video: "https://youtube.com/shorts/geC0aZdz2Gk" },
+    { title: "Luméa", category: "Narration créative", description: "Création d'un univers fictif à partir d'images de stock, mêlant narration, rythme et ambiance sonore.", image: "images/lumea.png", video: "https://youtu.be/5i7s0D-1wvQ" },
+    { title: "Sanctuaire", category: "Narration créative", description: "Une immersion au cœur de la nature, où le rythme du montage, la narration et le travail sonore invitent à la contemplation.", image: "images/sanctuaire.png", video: "https://youtube.com/shorts/NuP5sgTK9c4" },
+    { title: "Ready To Fight", category: "Film d'ambiance", description: "Montage sportif à l'ambiance cinématographique, jouant sur le rythme, l'intensité et le sound design pour retranscrire la détermination d'une boxeuse.", image: "images/ready.png", video: "https://youtu.be/sjudvU6Os-Q" },
+    { title: "Wemodo - Interview promotionnelle", category: "Interview", description: "Montage dynamique d'une interview destinée aux réseaux sociaux, associant sélection des propos, plans d'illustration, habillage graphique et sous-titres animés.", image: "images/wemodo.png", video: "https://youtube.com/shorts/emVWQ53Q8F4" },
+    { title: "Timberland – Packshot", category: "Packshot - Produits", description: "Montage publicitaire mettant en valeur un produit à travers des plans détaillés, des transitions et un rythme adapté aux réseaux sociaux et au e-commerce.", image: "images/timberland.png", video: "https://youtube.com/shorts/IG6Nd-d_png" },
+
+
   ]
 };
