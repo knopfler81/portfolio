@@ -30,3 +30,4 @@ Ouvre style.css et change --accent dans la section :root.
 Ces fichiers peuvent être déposés à la racine d'un hébergement statique (index.html, style.css, projets.js, script.js et images/). GitHub Pages permet de prévisualiser un portfolio statique ; vérifie ses conditions pour l'usage commercial de ton futur site et change d'hébergeur si nécessaire. Aucun paiement, compte client ni formulaire transactionnel n'est intégré.
 # portfolio
 # portfolio
+# portfolio
