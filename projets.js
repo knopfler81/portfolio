@@ -19,6 +19,5 @@ const portfolio = {
     { title: "Wemodo - Interview promotionnelle", category: "Interview", description: "Montage dynamique d'une interview destinée aux réseaux sociaux, associant sélection des propos, plans d'illustration, habillage graphique et sous-titres animés.", image: "images/wemodo.png", video: "https://youtube.com/shorts/emVWQ53Q8F4" },
     { title: "Timberland – Packshot", category: "Packshot - Produits", description: "Montage publicitaire mettant en valeur un produit à travers des plans détaillés, des transitions et un rythme adapté aux réseaux sociaux et au e-commerce.", image: "images/timberland.png", video: "https://youtube.com/shorts/IG6Nd-d_png" },
 
-
   ]
 };

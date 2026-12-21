@@ -46,6 +46,9 @@ function draw(){
     placeholder.append(create("strong","",p.title),create("small","","Miniature à ajouter"));
     thumb.append(placeholder);
     if(p.image){const img=create("img");img.src=p.image;img.alt="Extrait de "+p.title;img.loading="lazy";img.addEventListener("load",()=>placeholder.remove());img.addEventListener("error",()=>img.remove());thumb.append(img)}
+    const selectionFrame=create("span","selection-frame");selectionFrame.setAttribute("aria-hidden","true");
+    ["top","right","bottom","left"].forEach(side=>selectionFrame.append(create("span","selection-edge edge-"+side)));
+    thumb.append(selectionFrame);
     if(info){const play=create("span","play","▶");play.setAttribute("aria-hidden","true");thumb.append(play)}
     const meta=create("div","project-info"),titles=create("div");
     titles.append(create("h3","",p.title),create("p","",p.category));meta.append(titles);
