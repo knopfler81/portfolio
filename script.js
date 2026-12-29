@@ -46,7 +46,7 @@ function draw(){
     placeholder.append(create("strong","",p.title),create("small","","Miniature à ajouter"));
     thumb.append(placeholder);
     if(p.image){const img=create("img");img.src=p.image;img.alt="Extrait de "+p.title;img.loading="lazy";img.addEventListener("load",()=>placeholder.remove());img.addEventListener("error",()=>img.remove());thumb.append(img)}
-    if(info){const play=create("span","play","▶");play.setAttribute("aria-hidden","true");thumb.append(play)}
+    if(info){const play=create("span","play");play.setAttribute("aria-hidden","true");thumb.append(play)}
     const meta=create("div","project-info"),titles=create("div");
     titles.append(create("h3","",p.title),create("p","",p.category));meta.append(titles);
     article.append(thumb,meta,create("p","project-desc",p.description));
@@ -61,3 +61,4 @@ if(portfolio.email&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(portfolio.email)){
   const a=create("a","button","Me contacter");a.href="mailto:"+portfolio.email+"?subject="+encodeURIComponent("Projet de montage vidéo");$("#contact-links").append(a,create("span","",portfolio.email));
 }else{$("#contact-links").append(create("p","draft","Coordonnées professionnelles à renseigner avant publication."))}
 [["Facebook",portfolio.facebook],["LinkedIn",portfolio.linkedin]].forEach(([name,raw])=>{if(!raw)return;try{const u=new URL(raw);if(u.protocol!=="https:")return;const a=create("a","",name);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";$("#social-links").append(a)}catch{}});
+

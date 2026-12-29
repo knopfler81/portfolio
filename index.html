@@ -142,7 +142,7 @@
           </div>
           <div class="contact-editing-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="contact-editing-playhead" aria-hidden="true"></div>
-          <button type="button" class="contact-editing-toggle" aria-label="Mettre en pause l’animation de la timeline"><span>⏸ Pause</span></button>
+          <button type="button" class="contact-editing-toggle" aria-label="Mettre en pause l’animation de la timeline"><span></span></button>
         </div>
       </div>
       <form class="contact-form" action="https://formspree.io/f/xwlbywjj" method="POST">
@@ -184,7 +184,7 @@
   </main>
   <footer class="shell footer"><a class="wordmark" href="#accueil">nelly<span>.</span>duclos</a><span>© 2026 Nelly Duclos</span><nav class="footer-links" aria-label="Pied de page"><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a></nav><div id="social-links"></div></footer>
   <dialog id="video-dialog" aria-labelledby="video-title">
-    <div class="dialog-header"><h2 id="video-title"></h2><button id="close-video" aria-label="Fermer la vidéo">Fermer ×</button></div>
+    <div class="dialog-header"><h2 id="video-title"></h2><button id="close-video" aria-label="Fermer la vidéo">Fermer ×></button></div>
     <div id="video-player"></div><p id="video-description"></p>
     <a id="video-external" target="_blank" rel="noopener noreferrer">Ouvrir sur la plateforme</a>
   </dialog>
@@ -193,10 +193,8 @@
       document.querySelectorAll('.contact-editing-graphic').forEach(graphic => {
         const button = graphic.querySelector('.contact-editing-toggle');
         if (!button) return;
-        const text = button.querySelector('span');
         button.addEventListener('click', () => {
           const paused = graphic.classList.toggle('is-paused');
-          text.textContent = paused ? '▶ Lecture' : '⏸ Pause';
           button.setAttribute('aria-label', paused
             ? 'Relancer l’animation de la timeline'
             : 'Mettre en pause l’animation de la timeline');

@@ -1,377 +1,225 @@
+/* =========================================================================
+   NELLY DUCLOS — PORTFOLIO / STYLE.CSS
+   Feuille de style organisée par composant.
+   Les numéros ci-dessous indiquent les sections à rechercher dans VS Code.
+   ========================================================================= */
+
+/* 01 — Variables et palette */
+/* 02 — Base, typographie et accessibilité */
+/* 03 — En-tête et navigation */
+/* 04 — Boutons communs et actions de l’accueil */
+/* 05 — Accueil et illustration de montage */
+/* 06 — Sections et alternance noir / blanc cassé */
+/* 07 — Réalisations : filtres, cartes et miniatures */
+/* 08 — Prestations */
+/* 09 — Méthode : les quatre étapes */
+/* 10 — À propos */
+/* 11 — Contact : mise en page et formulaire */
+/* 12 — Timeline de contact et bouton pause / lecture */
+/* 13 — Timeline : dimensions des clips et forme d’onde */
+/* 14 — Pied de page */
+/* 15 — Fenêtre de lecture des vidéos */
+/* 16 — Mentions légales et confidentialité */
+/* 17 — Responsive : tablette et smartphone */
+/* 18 — Animations et préférences d’accessibilité */
+
+/* =========================================================================
+   01 — Variables et palette
+   Couleur globale : --accent. Les sections claires redéfinissent localement la palette (section 06) ; le noir y remplace le vert olive.
+   ========================================================================= */
+
 :root {
   --background: #101010;
   --surface: #1b1b1b;
   --text: #f5f5f2;
   --muted: #b7b7b0;
-  --accent: #c6f04a; /* Change cette couleur pour modifier l'identité visuelle. */
+  --accent: #c6f04a;
   --border: #353535;
   --max-width: 1240px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--background);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-img{display:block;width:100%;height:auto}
-.shell{width:min(calc(100% - 96px),var(--max-width));margin-inline:auto}
-.skip{position:absolute;top:-99px;left:1rem;background:var(--accent);color:var(--background);padding:12px;z-index:5}
-.skip:focus{top:12px}
-.header{border-bottom:1px solid var(--border)}
-.nav{display:flex;justify-content:space-between;align-items:center;min-height:84px;gap:32px}
-.wordmark{font-size:27px;font-weight:800;letter-spacing:-.08em;white-space:nowrap;line-height:1}
-.wordmark span,h2 span{color:var(--accent)}
-nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:600}
-nav a:hover,.footer a:hover{color:var(--accent)}
-nav .nav-contact{border:1px solid var(--accent);color:var(--accent);padding:10px 20px}
-.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:8px 13px}
-.hero{padding-block:76px 86px;display:grid;grid-template-columns:1.22fr .78fr;gap:45px;align-items:center}
-.hero-name{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.13em;margin-bottom:20px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(72px,10.3vw,155px);line-height:.89;letter-spacing:-.095em;font-weight:800}
-h1 span{color:var(--accent)}
-.hero-bottom{margin-top:42px;display:grid;gap:24px;justify-items:start}
-.hero-bottom p{max-width:500px;font-size:19px;color:var(--muted)}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:13px 22px;background:var(--accent);border:1px solid var(--accent);color:var(--background);font-weight:750;font-size:15px}
-.button:hover{background:var(--text);border-color:var(--text)}
-/* Illustration de montage : animation discrÃ¨te au survol. */
-.hero-graphic{padding:10px 0 0;min-width:0}
-.frame{aspect-ratio:1.35;border:1px solid var(--border);padding:20px;position:relative;transition:border-color .4s ease}
-.frame-inner{height:100%;position:relative;overflow:hidden;background:var(--surface);display:flex;align-items:center;justify-content:center;gap:12px}
-.cut{width:24%;height:76%;border:1px solid #ffffff0f;transform:skewX(-11deg);transition:filter .6s ease}
-.cut-one{background:linear-gradient(145deg,#353535,#242424)}
-.cut-two{background:linear-gradient(145deg,#484848,#343434)}
-.cut-three{background:linear-gradient(145deg,#606060,#454545)}
-.playhead{position:absolute;top:10%;bottom:10%;left:56%;width:2px;background:var(--accent);transition:left 1s cubic-bezier(.25,.7,.25,1)}
-.playhead:before{content:"";position:absolute;top:0;left:-5px;border-top:8px solid var(--accent);border-inline:6px solid transparent}
-.timeline{display:flex;gap:5px;height:24px;margin-top:12px}
-.timeline span{background:#393939;flex:1;transition:background .4s ease}
-.timeline span:nth-child(2){flex:2;background:var(--accent)}
-.timeline span:nth-child(4){flex:.6}
-.timeline.secondary{margin-top:5px;height:16px}
-.timeline.secondary span{background:#292929;border:1px solid var(--border)}
-.timeline.secondary span:nth-child(2){flex:2.5;background:#444}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .hero-graphic:hover .frame{border-color:#666}
-  .hero-graphic:hover .playhead{left:78%}
-  .hero-graphic:hover .cut-three{filter:brightness(1.16)}
-  .hero-graphic:hover .timeline:not(.secondary) span:nth-child(2){background:#d6fa71}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero-graphic .frame,.hero-graphic .cut,.hero-graphic .playhead,.hero-graphic .timeline span{transition:none}
-}
-.section{padding-block:74px;border-top:1px solid var(--border)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:32px}
-h2{font-size:clamp(40px,6.1vw,76px);line-height:.99;letter-spacing:-.07em;font-weight:800}
-.section-head p{max-width:340px;color:var(--muted)}
-#realisations .section-head p,#prestations .section-head p{max-width:none;white-space:nowrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
-.filters button{background:transparent;color:var(--muted);border:1px solid var(--border);padding:8px 13px;font-size:14px}
-.filters button[aria-pressed=true]{background:var(--accent);color:var(--background);border-color:var(--accent);font-weight:700}
-.filters button:hover{border-color:var(--accent)}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}
-.project{min-width:0}
-.thumbnail{position:relative;aspect-ratio:16/9;background:#222;overflow:hidden;width:100%;display:block;border:0;padding:0;text-align:left;color:var(--text)}
-.thumbnail img{height:100%;object-fit:cover;transition:transform 300ms ease}
-.placeholder{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(130deg,#232323,#141414);padding:25px;text-align:center;border:1px solid var(--border)}
-.placeholder strong{font-size:clamp(23px,3vw,42px);line-height:1.1;letter-spacing:-.055em;max-width:85%}
-.placeholder small{position:absolute;bottom:15px;left:15px;color:var(--muted);font-size:13px}
-.play{position:absolute;right:14px;bottom:14px;width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--background);display:grid;place-items:center;font-size:24px;transition:transform 300ms ease}
-.project-info{display:flex;align-items:start;justify-content:space-between;gap:12px;padding-top:13px}
-.project-info h3{font-size:22px;letter-spacing:-.035em;line-height:1.2;transition:color 300ms ease}
-.project:hover .thumbnail img,.project:focus-within .thumbnail img{transform:scale(1.05)}
-.project:hover .play,.project:focus-within .play{transform:scale(1.15)}
-.project:hover .project-info h3,.project:focus-within .project-info h3{color:var(--accent)}
-.project-info p,.project-desc{color:var(--muted);font-size:15px;margin-top:5px}
-.project-desc{max-width:520px}
-.services{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border)}
-.services article{padding:24px 24px 27px 0;border-bottom:1px solid var(--border)}
-.services article:nth-child(even){padding-left:24px;border-left:1px solid var(--border)}
-h3{font-size:25px;line-height:1.15;letter-spacing:-.04em}
-.services p,.method li span{color:var(--muted);margin-top:9px}
-.method{margin-top:48px}
-.method ol{padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px;list-style:none}
-.method li{border-top:2px solid var(--accent);padding-top:15px}
-.method li strong,.method li span{display:block}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.about p{margin-bottom:14px;color:var(--muted)}
-.about .lead{font-size:29px;font-weight:700;color:var(--text);letter-spacing:-.035em}
-.about .tools{font-size:15px;color:var(--accent)}
-.contact{padding:65px 0 72px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:end;gap:32px}
-.contact p{max-width:520px;margin-top:20px;color:var(--muted)}
-.contact-links{display:flex;flex-direction:column;align-items:start;gap:12px;min-width:220px}
-.contact-links .draft{font-size:14px;color:var(--muted)}
-.footer{border-top:1px solid var(--border);padding-block:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
-.footer .wordmark{color:var(--text)}
-#social-links{display:flex;gap:14px}
-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);width:min(920px,94vw);padding:22px;max-height:90vh}
-dialog::backdrop{background:#000c}
-.dialog-header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:15px}
-.dialog-header h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}
-.dialog-header button{color:var(--text);border:1px solid var(--border);background:var(--background);padding:8px 12px;white-space:nowrap;font-size:14px}
-#video-player{aspect-ratio:16/9;background:#000}
-#video-player iframe{border:0;width:100%;height:100%}
-#video-description{margin-top:15px;color:var(--muted)}
-#video-external{display:inline-block;margin-top:12px;color:var(--accent);text-decoration:underline}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.thumbnail img,.play,.project-info h3{transition:none}}
-@media(max-width:900px){.shell{width:calc(100% - 48px)}.hero{gap:25px}nav{gap:18px}.hero h1{font-size:clamp(65px,11vw,120px)}.method ol{grid-template-columns:1fr 1fr}}
-@media(max-width:850px){#realisations .section-head,#prestations .section-head{display:block}#realisations .section-head p,#prestations .section-head p{margin-top:12px}}
-@media(max-width:650px){.shell{width:calc(100% - 36px)}.nav{min-height:67px;position:relative;flex-wrap:wrap;gap:0}.menu-toggle{display:block}nav{display:none;width:100%;padding:12px 0 18px;flex-direction:column;align-items:stretch;gap:14px}nav.open{display:flex}.nav-contact{text-align:center}.hero{padding-block:54px 48px;display:block}.hero-name{margin-bottom:15px}.hero h1{font-size:clamp(62px,15.5vw,110px)}.hero-bottom{margin-top:26px}.hero-graphic{margin-top:30px;max-width:340px}.frame{aspect-ratio:1.7}.section{padding-block:48px}.section-head{display:block;margin-bottom:25px}.section-head p{margin-top:12px}.projects{grid-template-columns:1fr;gap:28px}.services{grid-template-columns:1fr}.services article:nth-child(even){border-left:0;padding-left:0}.method ol{grid-template-columns:1fr 1fr;gap:18px}.about{display:block}.about h2{margin-bottom:24px}.contact{display:block;padding-block:48px}.contact-links{margin-top:25px}.footer{align-items:flex-start;flex-direction:column;gap:10px}.dialog-header h2{line-height:1.05}}
-@media(max-width:380px){#realisations .section-head p,#prestations .section-head p{font-size:14px}}
-.footer .footer-links{display:flex;flex-direction:row;flex-wrap:wrap;width:auto;padding:0;gap:18px;font-size:14px;font-weight:400}
-.legal{max-width:760px;padding-block:48px}.legal h1{font-size:clamp(40px,8vw,72px);letter-spacing:-.06em}.legal h2{font-size:28px;letter-spacing:-.03em;margin:36px 0 12px}.legal p{margin-bottom:12px;color:var(--muted)}.legal a{text-decoration:underline}.legal mark{background:var(--accent);color:var(--background)}
 
-/* === Composants et mises en page ajoutés au portfolio === */
-/* Formulaire de contact : reprend la charte du portfolio. */
-.contact.has-form{align-items:flex-start}
-.contact-intro{flex:1;min-width:0}
-.contact-form{flex:1;min-width:0;display:grid;gap:17px;width:100%;max-width:570px}
-.contact-form .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.contact-form label{display:grid;gap:7px;font-size:15px;font-weight:600;min-width:0}
-.contact-form input,.contact-form select,.contact-form textarea{
-  width:100%;min-width:0;padding:13px 15px;border:1px solid var(--border,#353535);
-  border-radius:0;background:var(--surface,#1b1b1b);color:var(--text,#f5f5f2);
-  font:inherit;font-weight:400;color-scheme:dark;
-}
-.contact-form textarea{min-height:145px;resize:vertical}
-.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{
-  outline:2px solid var(--accent,#c6f04a);outline-offset:2px
-}
-.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted,#b7b7b0);opacity:1}
-.contact-form .required{color:var(--accent,#c6f04a)}
-.contact-form .button{justify-self:start}
-.contact .form-note{font-size:13px;color:var(--muted,#b7b7b0);margin:0;line-height:1.55}
-.contact-form .form-note a{text-decoration:underline;color:var(--text,#f5f5f2)}
-.contact.has-form .contact-links[hidden]{display:none}
-.contact-page{min-height:100vh;display:flex;flex-direction:column}
-.contact-page main{flex:1;display:flex;align-items:center}
-.contact-page .contact{border-top:0;padding-block:90px}
-.contact-page h1{font-size:clamp(44px,6.1vw,76px);line-height:.99;letter-spacing:-.07em}
-@media(max-width:650px){
-  .contact-form{margin-top:30px;max-width:none}
-  .contact-form .form-row{grid-template-columns:1fr}
-  .contact-page .contact{padding-block:48px}
-  .contact-form .button{justify-self:stretch}
-}
-/* Illustration de montage, décorative et sans JavaScript. */
-.contact-editing-graphic{
-  position:relative;max-width:510px;margin-top:64px;
-  padding:18px 22px 22px;background:#151515;border:1px solid var(--border,#353535);
-  overflow:hidden;isolation:isolate;
-}
-.contact-editing-ruler{
-  height:20px;margin-bottom:12px;border-bottom:1px solid #414141;
-  background:repeating-linear-gradient(90deg,#494949 0 1px,transparent 1px 10%);
-  background-size:100% 7px;background-repeat:no-repeat;background-position:bottom;
-}
-.contact-editing-track{display:flex;gap:5px;height:40px;margin-bottom:6px}
-.contact-editing-track i{display:block;min-width:0;background:#333;border:1px solid #414141;position:relative}
-.contact-editing-track i::after{content:"";position:absolute;left:8px;right:8px;top:7px;height:1px;background:#ffffff20}
-.contact-editing-track .accent-clip{background:var(--accent,#c6f04a);border-color:var(--accent,#c6f04a)}
-.contact-editing-track .accent-clip::after{background:#10101033}
-.contact-editing-track.secondary-track{height:25px}
-.contact-editing-track.secondary-track i{background:#242424}
-.contact-editing-wave{height:43px;display:flex;align-items:center;gap:2px;overflow:hidden;padding:0 6px;background:#202020;border:1px solid #383838}
-.contact-editing-wave i{display:block;flex:1;min-width:1px;height:var(--amp);background:#777}
-.contact-editing-playhead{position:absolute;top:17px;bottom:15px;left:11%;width:2px;background:var(--accent,#c6f04a);z-index:2;animation:contact-playhead 8s ease-in-out infinite alternate}
-.contact-editing-playhead::before{content:"";position:absolute;top:0;left:-5px;width:12px;height:9px;background:var(--accent,#c6f04a);clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
-@keyframes contact-playhead{from{left:11%}to{left:89%}}
-@media(prefers-reduced-motion:reduce){.contact-editing-playhead{animation:none;left:58%}}
-@media(max-width:650px){.contact-editing-graphic{margin-top:30px;max-width:420px;padding:13px 15px 16px}.contact-editing-track{height:30px}.contact-editing-track.secondary-track{height:20px}.contact-editing-wave{height:32px}.contact-editing-playhead{top:12px;bottom:10px}}
-/* Pause accessible : toute la surface de la timeline est cliquable. */
-.contact-editing-graphic.is-paused .contact-editing-playhead{animation-play-state:paused}
-.contact-editing-toggle{
-  display:block;position:absolute;inset:0;z-index:3;width:100%;height:100%;
-  background:transparent;border:0;padding:0;cursor:pointer;color:var(--text,#f5f5f2);
-}
-.contact-editing-toggle span{
-  position:absolute;right:9px;top:7px;background:#202020;
-  border:1px solid #444;padding:3px 8px;font-size:12px;line-height:1.2;font-weight:600;
-}
-.contact-editing-toggle:hover span{border-color:var(--accent,#c6f04a);color:var(--accent,#c6f04a)}
-.contact-editing-toggle:focus-visible{outline:2px solid var(--accent,#c6f04a);outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){.contact-editing-toggle{display:none}}
-/* Méthode : quatre cartes sobres, sans séparateur vert. */
-.method{margin-top:62px}
-.method h3{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.045em}
-.method .method-steps{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;margin:26px 0 0;padding:0;list-style:none;
-}
-.method .method-steps>li{
-  border:1px solid var(--border,#353535);
-  background:var(--surface,#1b1b1b);
-  padding:27px 19px 25px;min-width:0;
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-}
-.method .method-icon{
-  display:block;width:72px;height:72px;margin:0 0 17px;
-  color:var(--accent,#c6f04a);flex-shrink:0;
-}
-.method .method-steps strong{font-size:20px;line-height:1.2;letter-spacing:-.02em}
-.method .method-steps li>span{
-  display:block;color:var(--muted,#b7b7b0);font-size:15px;
-  line-height:1.5;margin:9px auto 0;max-width:210px;
-}
-@media(max-width:900px){
-  .method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:480px){
-  .method{margin-top:40px}
-  .method .method-steps{grid-template-columns:1fr;gap:10px;margin-top:20px}
-  .method .method-steps>li{
-    display:grid;grid-template-columns:52px minmax(0,1fr);
-    grid-template-rows:auto auto;column-gap:17px;align-items:center;
-    text-align:left;padding:17px;
-  }
-  .method .method-icon{grid-column:1;grid-row:1/3;width:52px;height:52px;margin:0}
-  .method .method-steps strong{grid-column:2;grid-row:1;align-self:end;font-size:18px}
-  .method .method-steps li>span{
-    grid-column:2;grid-row:2;align-self:start;margin:5px 0 0;max-width:none;
-  }
-}
-/* Alternance noir / blanc cassé entre les sections. */
-.section-band-light{
-  background:#f0f0eb;color:#171717;
-  --background:#f0f0eb;--surface:#fafaf7;--text:#171717;
-  --muted:#494943;--border:#d1d1c9;--accent:#171717;
-}
-.section-band-light .section{border-top:0}
-.section-band-light+.section,.section-band-light+.contact{border-top:0}
-/* Les boutons de lecture restent vert acide sur les miniatures. */
-.section-band-light .play{background:#c6f04a;color:#101010}
-.section-band-light .placeholder{color:#f5f5f2}
-.section-band-light .placeholder small{color:#b7b7b0}
-/* Réalisations : cartes blanches, textes regroupés et rythme compact. */
-#realisations .projects{gap:24px 22px;align-items:stretch}
-#realisations .project{
-  background:#ffffff;border:1px solid #deded9;min-width:0;
-  display:flex;flex-direction:column;
-}
-#realisations .thumbnail{border:0;flex-shrink:0}
-#realisations .project-info{
-  display:block;padding:12px 16px 0;margin:0;
-}
-#realisations .project-info h3{
-  color:#171717;font-size:21px;line-height:1.2;letter-spacing:-.035em;margin:0;
-}
-#realisations .project-info p{
-  font-size:13px;font-weight:600;line-height:1.35;color:#62625d;margin:4px 0 0;
-}
-#realisations .project-desc{
-  margin:6px 16px 15px;max-width:none;
-  color:#494943;font-size:14px;line-height:1.45;
-}
-@media(max-width:650px){
-  #realisations .projects{gap:18px}
-  #realisations .project-info{padding:11px 13px 0}
-  #realisations .project-info h3{font-size:20px}
-  #realisations .project-desc{margin:5px 13px 13px}
+/* =========================================================================
+   02 — Base, typographie et accessibilité
+   Le lien .skip et la classe .sr-only sont des aides d’accessibilité. Ne pas les supprimer sous prétexte qu’ils sont invisibles.
+   ========================================================================= */
+
+* {
+  box-sizing: border-box;
 }
 
-/* === Détails des pistes et de la forme d’onde === */
-.contact-editing-track:not(.secondary-track) > i:nth-child(1){flex:3}
-.contact-editing-track:not(.secondary-track) > i:nth-child(2){flex:4}
-.contact-editing-track:not(.secondary-track) > i:nth-child(3){flex:2}
-.contact-editing-track:not(.secondary-track) > i:nth-child(4){flex:1.6}
-.contact-editing-track.secondary-track > i:nth-child(1){flex:2}
-.contact-editing-track.secondary-track > i:nth-child(2){flex:1.3}
-.contact-editing-track.secondary-track > i:nth-child(3){flex:4}
-.contact-editing-track.secondary-track > i:nth-child(4){flex:3}
-.contact-editing-wave > i:nth-child(1),
-.contact-editing-wave > i:nth-child(70){--amp:12%}
-.contact-editing-wave > i:nth-child(2){--amp:81%}
-.contact-editing-wave > i:nth-child(3),
-.contact-editing-wave > i:nth-child(66){--amp:32%}
-.contact-editing-wave > i:nth-child(4){--amp:63%}
-.contact-editing-wave > i:nth-child(5){--amp:40%}
-.contact-editing-wave > i:nth-child(6){--amp:37%}
-.contact-editing-wave > i:nth-child(7),
-.contact-editing-wave > i:nth-child(55),
-.contact-editing-wave > i:nth-child(67),
-.contact-editing-wave > i:nth-child(88){--amp:29%}
-.contact-editing-wave > i:nth-child(8),
-.contact-editing-wave > i:nth-child(10),
-.contact-editing-wave > i:nth-child(41){--amp:15%}
-.contact-editing-wave > i:nth-child(9),
-.contact-editing-wave > i:nth-child(24){--amp:19%}
-.contact-editing-wave > i:nth-child(11),
-.contact-editing-wave > i:nth-child(35){--amp:48%}
-.contact-editing-wave > i:nth-child(12),
-.contact-editing-wave > i:nth-child(79),
-.contact-editing-wave > i:nth-child(84){--amp:20%}
-.contact-editing-wave > i:nth-child(13),
-.contact-editing-wave > i:nth-child(15),
-.contact-editing-wave > i:nth-child(49),
-.contact-editing-wave > i:nth-child(58){--amp:67%}
-.contact-editing-wave > i:nth-child(14),
-.contact-editing-wave > i:nth-child(65),
-.contact-editing-wave > i:nth-child(77){--amp:43%}
-.contact-editing-wave > i:nth-child(16){--amp:64%}
-.contact-editing-wave > i:nth-child(17),
-.contact-editing-wave > i:nth-child(74){--amp:51%}
-.contact-editing-wave > i:nth-child(18){--amp:71%}
-.contact-editing-wave > i:nth-child(19),
-.contact-editing-wave > i:nth-child(32),
-.contact-editing-wave > i:nth-child(72){--amp:27%}
-.contact-editing-wave > i:nth-child(20),
-.contact-editing-wave > i:nth-child(42){--amp:59%}
-.contact-editing-wave > i:nth-child(21),
-.contact-editing-wave > i:nth-child(68),
-.contact-editing-wave > i:nth-child(83){--amp:13%}
-.contact-editing-wave > i:nth-child(22){--amp:33%}
-.contact-editing-wave > i:nth-child(23),
-.contact-editing-wave > i:nth-child(39),
-.contact-editing-wave > i:nth-child(50),
-.contact-editing-wave > i:nth-child(90){--amp:14%}
-.contact-editing-wave > i:nth-child(25){--amp:26%}
-.contact-editing-wave > i:nth-child(26),
-.contact-editing-wave > i:nth-child(57){--amp:36%}
-.contact-editing-wave > i:nth-child(27){--amp:53%}
-.contact-editing-wave > i:nth-child(28),
-.contact-editing-wave > i:nth-child(40),
-.contact-editing-wave > i:nth-child(43),
-.contact-editing-wave > i:nth-child(48),
-.contact-editing-wave > i:nth-child(92){--amp:35%}
-.contact-editing-wave > i:nth-child(29){--amp:76%}
-.contact-editing-wave > i:nth-child(30){--amp:18%}
-.contact-editing-wave > i:nth-child(31){--amp:83%}
-.contact-editing-wave > i:nth-child(33),
-.contact-editing-wave > i:nth-child(47){--amp:72%}
-.contact-editing-wave > i:nth-child(34),
-.contact-editing-wave > i:nth-child(56){--amp:41%}
-.contact-editing-wave > i:nth-child(36){--amp:38%}
-.contact-editing-wave > i:nth-child(37),
-.contact-editing-wave > i:nth-child(69){--amp:22%}
-.contact-editing-wave > i:nth-child(38),
-.contact-editing-wave > i:nth-child(52),
-.contact-editing-wave > i:nth-child(54),
-.contact-editing-wave > i:nth-child(81){--amp:17%}
-.contact-editing-wave > i:nth-child(44){--amp:68%}
-.contact-editing-wave > i:nth-child(45),
-.contact-editing-wave > i:nth-child(64){--amp:58%}
-.contact-editing-wave > i:nth-child(46),
-.contact-editing-wave > i:nth-child(80),
-.contact-editing-wave > i:nth-child(87){--amp:57%}
-.contact-editing-wave > i:nth-child(51){--amp:46%}
-.contact-editing-wave > i:nth-child(53){--amp:16%}
-.contact-editing-wave > i:nth-child(59){--amp:24%}
-.contact-editing-wave > i:nth-child(60),
-.contact-editing-wave > i:nth-child(91){--amp:82%}
-.contact-editing-wave > i:nth-child(61){--amp:21%}
-.contact-editing-wave > i:nth-child(62){--amp:79%}
-.contact-editing-wave > i:nth-child(63){--amp:39%}
-.contact-editing-wave > i:nth-child(71){--amp:49%}
-.contact-editing-wave > i:nth-child(73){--amp:65%}
-.contact-editing-wave > i:nth-child(75){--amp:62%}
-.contact-editing-wave > i:nth-child(76){--amp:70%}
-.contact-editing-wave > i:nth-child(78){--amp:73%}
-.contact-editing-wave > i:nth-child(82),
-.contact-editing-wave > i:nth-child(85){--amp:30%}
-.contact-editing-wave > i:nth-child(86){--amp:34%}
-.contact-editing-wave > i:nth-child(89){--amp:78%}
+html {
+  scroll-behavior: auto;
+}
 
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial,Helvetica,sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shell {
+  width: min(calc(100% - 96px),var(--max-width));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  top: -99px;
+  left: 1rem;
+  background: var(--accent);
+  color: var(--background);
+  padding: 12px;
+  z-index: 5;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.wordmark span,
+h2 span {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(72px,10.3vw,155px);
+  line-height: .89;
+  letter-spacing: -.095em;
+  font-weight: 800;
+}
+
+h1 span {
+  color: var(--accent);
+}
+
+h2 {
+  font-size: clamp(40px,6.1vw,76px);
+  line-height: .99;
+  letter-spacing: -.07em;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   03 — En-tête et navigation
+   Le menu mobile utilise la classe .open ajoutée par script.js. Les liens du pied de page ont leurs propres règles.
+   ========================================================================= */
+
+.header {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 84px;
+  gap: 32px;
+}
+
+.wordmark {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+nav a:hover,
+.footer a:hover {
+  color: var(--accent);
+}
+
+nav .nav-contact {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 20px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 13px;
+}
+
+/* =========================================================================
+   04 — Boutons communs et actions de l’accueil
+   Les deux CTA sont placés dans .hero-buttons ; ils restent de même largeur et passent en colonne sous 480 px.
+   ========================================================================= */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 49px;
+  padding: 13px 22px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--background);
+  font-weight: 750;
+  font-size: 15px;
+}
+
+.button:hover {
+  background: var(--text);
+  border-color: var(--text);
+}
 
 .hero-buttons {
   display: grid;
@@ -402,8 +250,1541 @@ dialog::backdrop{background:#000c}
   color: #101010;
 }
 
-@media (max-width: 480px) {
+/* =========================================================================
+   05 — Accueil et illustration de montage
+   La timeline d’accueil est une illustration purement CSS. Ses effets de survol sont limités aux appareils avec souris et sans préférence de réduction des animations.
+   ========================================================================= */
+
+.hero {
+  padding-block: 76px 86px;
+  display: grid;
+  grid-template-columns: 1.22fr .78fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.hero-name {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  margin-bottom: 20px;
+}
+
+.hero-bottom {
+  margin-top: 42px;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.hero-bottom p {
+  max-width: 500px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.hero-graphic {
+  padding: 10px 0 0;
+  min-width: 0;
+}
+
+.frame {
+  aspect-ratio: 1.35;
+  border: 1px solid var(--border);
+  padding: 20px;
+  position: relative;
+  transition: border-color .4s ease;
+}
+
+.frame-inner {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cut {
+  width: 24%;
+  height: 76%;
+  border: 1px solid #ffffff0f;
+  transform: skewX(-11deg);
+  transition: filter .6s ease;
+}
+
+.cut-one {
+  background: linear-gradient(145deg,#353535,#242424);
+}
+
+.cut-two {
+  background: linear-gradient(145deg,#484848,#343434);
+}
+
+.cut-three {
+  background: linear-gradient(145deg,#606060,#454545);
+}
+
+.playhead {
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 56%;
+  width: 2px;
+  background: var(--accent);
+  transition: left 1s cubic-bezier(.25,.7,.25,1);
+}
+
+.playhead:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5px;
+  border-top: 8px solid var(--accent);
+  border-inline: 6px solid transparent;
+}
+
+.timeline {
+  display: flex;
+  gap: 5px;
+  height: 24px;
+  margin-top: 12px;
+}
+
+.timeline span {
+  background: #393939;
+  flex: 1;
+  transition: background .4s ease;
+}
+
+.timeline span:nth-child(2) {
+  flex: 2;
+  background: var(--accent);
+}
+
+.timeline span:nth-child(4) {
+  flex: .6;
+}
+
+.timeline.secondary {
+  margin-top: 5px;
+  height: 16px;
+}
+
+.timeline.secondary span {
+  background: #292929;
+  border: 1px solid var(--border);
+}
+
+.timeline.secondary span:nth-child(2) {
+  flex: 2.5;
+  background: #444;
+}
+
+/* =========================================================================
+   06 — Sections et alternance noir / blanc cassé
+   Les variables de .section-band-light sont locales et affectent les Réalisations et À propos, pas les sections sombres. Les couleurs de lecture sont spécifiques aux miniatures.
+   ========================================================================= */
+
+.section {
+  padding-block: 74px;
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.section-head p {
+  max-width: 340px;
+  color: var(--muted);
+}
+
+#realisations .section-head p,
+#prestations .section-head p {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.section-band-light {
+  background: #f0f0eb;
+  color: #171717;
+  --background: #f0f0eb;
+  --surface: #fafaf7;
+  --text: #171717;
+  --muted: #494943;
+  --border: #d1d1c9;
+  --accent: #171717;
+}
+
+.section-band-light .section {
+  border-top: 0;
+}
+
+.section-band-light+.section,
+.section-band-light+.contact {
+  border-top: 0;
+}
+
+.section-band-light .play {
+  background: #c6f04a;
+  color: #101010;
+}
+
+.section-band-light .placeholder {
+  color: #f5f5f2;
+}
+
+.section-band-light .placeholder small {
+  color: #b7b7b0;
+}
+
+/* =========================================================================
+   07 — Réalisations : filtres, cartes et miniatures
+   Cartes blanches sur fond blanc cassé. Le span .play doit être vide dans script.js : le triangle est dessiné via ::before, sans emoji iOS. Le décalage horizontal à -33.33% assure le centrage optique.
+   ========================================================================= */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px 13px;
+  font-size: 14px;
+}
+
+.filters button[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--background);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.filters button:hover {
+  border-color: var(--accent);
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 36px 22px;
+}
+
+.project {
+  min-width: 0;
+}
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #222;
+  overflow: hidden;
+  width: 100%;
+  display: block;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--text);
+}
+
+.thumbnail img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg,#232323,#141414);
+  padding: 25px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.placeholder strong {
+  font-size: clamp(23px,3vw,42px);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  max-width: 85%;
+}
+
+.placeholder small {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.play {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--background);
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  transition: transform 300ms ease;
+}
+
+.project-info {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 13px;
+}
+
+.project-info h3 {
+  font-size: 22px;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  transition: color 300ms ease;
+}
+
+.project:hover .thumbnail img,
+.project:focus-within .thumbnail img {
+  transform: scale(1.05);
+}
+
+.project:hover .play,
+.project:focus-within .play {
+  transform: scale(1.15);
+}
+
+.project:hover .project-info h3,
+.project:focus-within .project-info h3 {
+  color: var(--accent);
+}
+
+.project-info p,
+.project-desc {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.project-desc {
+  max-width: 520px;
+}
+
+#realisations .projects {
+  gap: 24px 22px;
+  align-items: stretch;
+}
+
+#realisations .project {
+  background: #ffffff;
+  border: 1px solid #deded9;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#realisations .thumbnail {
+  border: 0;
+  flex-shrink: 0;
+}
+
+#realisations .project-info {
+  display: block;
+  padding: 12px 16px 0;
+  margin: 0;
+}
+
+#realisations .project-info h3 {
+  color: #171717;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+
+#realisations .project-info p {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #62625d;
+  margin: 4px 0 0;
+}
+
+#realisations .project-desc {
+  margin: 6px 16px 15px;
+  max-width: none;
+  color: #494943;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.play::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 22px;
+  background: #101010;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translate(-33.33%, -50%);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.play::after {
+  content: none;
+}
+
+/* =========================================================================
+   08 — Prestations
+   Grille à deux colonnes sur ordinateur, une sur téléphone. Les bordures sont neutres.
+   ========================================================================= */
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border);
+}
+
+.services article {
+  padding: 24px 24px 27px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.services article:nth-child(even) {
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.services p,
+.method li span {
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+/* =========================================================================
+   09 — Méthode : les quatre étapes
+   La classe .method-steps remplace les anciennes lignes vertes par des cartes. Les règles générales .method ol / li restent en secours pour d’anciens blocs ; les sélecteurs plus précis de .method-steps prennent le dessus.
+   ========================================================================= */
+
+.method {
+  margin-top: 62px;
+}
+
+.method ol {
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.method li {
+  border-top: 2px solid var(--accent);
+  padding-top: 15px;
+}
+
+.method li strong,
+.method li span {
+  display: block;
+}
+
+.method h3 {
+  font-size: clamp(25px,3vw,34px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.method .method-steps {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method .method-steps>li {
+  border: 1px solid var(--border,#353535);
+  background: var(--surface,#1b1b1b);
+  padding: 27px 19px 25px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.method .method-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 0 17px;
+  color: var(--accent,#c6f04a);
+  flex-shrink: 0;
+}
+
+.method .method-steps strong {
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.method .method-steps li>span {
+  display: block;
+  color: var(--muted,#b7b7b0);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 9px auto 0;
+  max-width: 210px;
+}
+
+/* =========================================================================
+   10 — À propos
+   Cette section hérite des couleurs du bandeau blanc, tandis que les tailles et espacements sont propres au bloc.
+   ========================================================================= */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.about p {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.about .lead {
+  font-size: 29px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.035em;
+}
+
+.about .tools {
+  font-size: 15px;
+  color: var(--accent);
+}
+
+/* =========================================================================
+   11 — Contact : mise en page et formulaire
+   Styles partagés entre l’index et contact.html. Le formulaire n’est pas géré par CSS : l’envoi passe par Formspree.
+   ========================================================================= */
+
+.contact {
+  padding: 65px 0 72px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+}
+
+.contact p {
+  max-width: 520px;
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.contact-links .draft {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.contact.has-form {
+  align-items: flex-start;
+}
+
+.contact-intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 17px;
+  width: 100%;
+  max-width: 570px;
+}
+
+.contact-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--border,#353535);
+  border-radius: 0;
+  background: var(--surface,#1b1b1b);
+  color: var(--text,#f5f5f2);
+  font: inherit;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+.contact-form textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--accent,#c6f04a);
+  outline-offset: 2px;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--muted,#b7b7b0);
+  opacity: 1;
+}
+
+.contact-form .required {
+  color: var(--accent,#c6f04a);
+}
+
+.contact-form .button {
+  justify-self: start;
+}
+
+.contact .form-note {
+  font-size: 13px;
+  color: var(--muted,#b7b7b0);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.contact-form .form-note a {
+  text-decoration: underline;
+  color: var(--text,#f5f5f2);
+}
+
+.contact.has-form .contact-links[hidden] {
+  display: none;
+}
+
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-page main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.contact-page .contact {
+  border-top: 0;
+  padding-block: 90px;
+}
+
+.contact-page h1 {
+  font-size: clamp(44px,6.1vw,76px);
+  line-height: .99;
+  letter-spacing: -.07em;
+}
+
+/* =========================================================================
+   12 — Timeline de contact et bouton pause / lecture
+   Le bouton couvre la timeline entière ; la classe .is-paused est basculée par le JavaScript des pages HTML. Le span doit rester vide : pause et lecture sont dessinés en CSS pour éviter les emojis iOS.
+   ========================================================================= */
+
+.contact-editing-graphic {
+  position: relative;
+  max-width: 510px;
+  margin-top: 64px;
+  padding: 18px 22px 22px;
+  background: #151515;
+  border: 1px solid var(--border,#353535);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.contact-editing-ruler {
+  height: 20px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #414141;
+  background: repeating-linear-gradient(90deg,#494949 0 1px,transparent 1px 10%);
+  background-size: 100% 7px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+
+.contact-editing-track {
+  display: flex;
+  gap: 5px;
+  height: 40px;
+  margin-bottom: 6px;
+}
+
+.contact-editing-track i {
+  display: block;
+  min-width: 0;
+  background: #333;
+  border: 1px solid #414141;
+  position: relative;
+}
+
+.contact-editing-track i::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 7px;
+  height: 1px;
+  background: #ffffff20;
+}
+
+.contact-editing-track .accent-clip {
+  background: var(--accent,#c6f04a);
+  border-color: var(--accent,#c6f04a);
+}
+
+.contact-editing-track .accent-clip::after {
+  background: #10101033;
+}
+
+.contact-editing-track.secondary-track {
+  height: 25px;
+}
+
+.contact-editing-track.secondary-track i {
+  background: #242424;
+}
+
+.contact-editing-wave {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  padding: 0 6px;
+  background: #202020;
+  border: 1px solid #383838;
+}
+
+.contact-editing-wave i {
+  display: block;
+  flex: 1;
+  min-width: 1px;
+  height: var(--amp);
+  background: #777;
+}
+
+.contact-editing-playhead {
+  position: absolute;
+  top: 17px;
+  bottom: 15px;
+  left: 11%;
+  width: 2px;
+  background: var(--accent,#c6f04a);
+  z-index: 2;
+  animation: contact-playhead 8s ease-in-out infinite alternate;
+}
+
+.contact-editing-playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 12px;
+  height: 9px;
+  background: var(--accent,#c6f04a);
+  clip-path: polygon(0 0,100% 0,100% 45%,50% 100%,0 45%);
+}
+
+@keyframes contact-playhead {
+  from {
+    left: 11%;
+  }
+  to {
+    left: 89%;
+  }
+}
+
+.contact-editing-graphic.is-paused .contact-editing-playhead {
+  animation-play-state: paused;
+}
+
+.contact-editing-toggle {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text,#f5f5f2);
+}
+
+.contact-editing-toggle span {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+  background: #202020;
+  border: 1px solid #444;
+  padding: 0;
+  font-size: 0;
+  line-height: 1.2;
+  font-weight: 600;
+  width: 30px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-editing-toggle:hover span {
+  border-color: var(--accent,#c6f04a);
+  color: var(--accent,#c6f04a);
+}
+
+.contact-editing-toggle:focus-visible {
+  outline: 2px solid var(--accent,#c6f04a);
+  outline-offset: -3px;
+}
+
+.contact-editing-toggle span::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: none;
+  background: linear-gradient( to right, var(--accent) 0 4px, transparent 4px 8px, var(--accent) 8px 12px );
+}
+
+.contact-editing-graphic.is-paused .contact-editing-toggle span::before {
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* =========================================================================
+   13 — Timeline : dimensions des clips et forme d’onde
+   Ces valeurs reproduisent exactement les 4 clips de chaque piste et les 92 barres de la forme d’onde. L’ordre correspond aux balises i du HTML ; ne pas les supprimer.
+   ========================================================================= */
+
+.contact-editing-track:not(.secondary-track) > i:nth-child(1) {
+  flex: 3;
+}
+
+.contact-editing-track:not(.secondary-track) > i:nth-child(2) {
+  flex: 4;
+}
+
+.contact-editing-track:not(.secondary-track) > i:nth-child(3) {
+  flex: 2;
+}
+
+.contact-editing-track:not(.secondary-track) > i:nth-child(4) {
+  flex: 1.6;
+}
+
+.contact-editing-track.secondary-track > i:nth-child(1) {
+  flex: 2;
+}
+
+.contact-editing-track.secondary-track > i:nth-child(2) {
+  flex: 1.3;
+}
+
+.contact-editing-track.secondary-track > i:nth-child(3) {
+  flex: 4;
+}
+
+.contact-editing-track.secondary-track > i:nth-child(4) {
+  flex: 3;
+}
+
+.contact-editing-wave > i:nth-child(1),
+.contact-editing-wave > i:nth-child(70) {
+  --amp: 12%;
+}
+
+.contact-editing-wave > i:nth-child(2) {
+  --amp: 81%;
+}
+
+.contact-editing-wave > i:nth-child(3),
+.contact-editing-wave > i:nth-child(66) {
+  --amp: 32%;
+}
+
+.contact-editing-wave > i:nth-child(4) {
+  --amp: 63%;
+}
+
+.contact-editing-wave > i:nth-child(5) {
+  --amp: 40%;
+}
+
+.contact-editing-wave > i:nth-child(6) {
+  --amp: 37%;
+}
+
+.contact-editing-wave > i:nth-child(7),
+.contact-editing-wave > i:nth-child(55),
+.contact-editing-wave > i:nth-child(67),
+.contact-editing-wave > i:nth-child(88) {
+  --amp: 29%;
+}
+
+.contact-editing-wave > i:nth-child(8),
+.contact-editing-wave > i:nth-child(10),
+.contact-editing-wave > i:nth-child(41) {
+  --amp: 15%;
+}
+
+.contact-editing-wave > i:nth-child(9),
+.contact-editing-wave > i:nth-child(24) {
+  --amp: 19%;
+}
+
+.contact-editing-wave > i:nth-child(11),
+.contact-editing-wave > i:nth-child(35) {
+  --amp: 48%;
+}
+
+.contact-editing-wave > i:nth-child(12),
+.contact-editing-wave > i:nth-child(79),
+.contact-editing-wave > i:nth-child(84) {
+  --amp: 20%;
+}
+
+.contact-editing-wave > i:nth-child(13),
+.contact-editing-wave > i:nth-child(15),
+.contact-editing-wave > i:nth-child(49),
+.contact-editing-wave > i:nth-child(58) {
+  --amp: 67%;
+}
+
+.contact-editing-wave > i:nth-child(14),
+.contact-editing-wave > i:nth-child(65),
+.contact-editing-wave > i:nth-child(77) {
+  --amp: 43%;
+}
+
+.contact-editing-wave > i:nth-child(16) {
+  --amp: 64%;
+}
+
+.contact-editing-wave > i:nth-child(17),
+.contact-editing-wave > i:nth-child(74) {
+  --amp: 51%;
+}
+
+.contact-editing-wave > i:nth-child(18) {
+  --amp: 71%;
+}
+
+.contact-editing-wave > i:nth-child(19),
+.contact-editing-wave > i:nth-child(32),
+.contact-editing-wave > i:nth-child(72) {
+  --amp: 27%;
+}
+
+.contact-editing-wave > i:nth-child(20),
+.contact-editing-wave > i:nth-child(42) {
+  --amp: 59%;
+}
+
+.contact-editing-wave > i:nth-child(21),
+.contact-editing-wave > i:nth-child(68),
+.contact-editing-wave > i:nth-child(83) {
+  --amp: 13%;
+}
+
+.contact-editing-wave > i:nth-child(22) {
+  --amp: 33%;
+}
+
+.contact-editing-wave > i:nth-child(23),
+.contact-editing-wave > i:nth-child(39),
+.contact-editing-wave > i:nth-child(50),
+.contact-editing-wave > i:nth-child(90) {
+  --amp: 14%;
+}
+
+.contact-editing-wave > i:nth-child(25) {
+  --amp: 26%;
+}
+
+.contact-editing-wave > i:nth-child(26),
+.contact-editing-wave > i:nth-child(57) {
+  --amp: 36%;
+}
+
+.contact-editing-wave > i:nth-child(27) {
+  --amp: 53%;
+}
+
+.contact-editing-wave > i:nth-child(28),
+.contact-editing-wave > i:nth-child(40),
+.contact-editing-wave > i:nth-child(43),
+.contact-editing-wave > i:nth-child(48),
+.contact-editing-wave > i:nth-child(92) {
+  --amp: 35%;
+}
+
+.contact-editing-wave > i:nth-child(29) {
+  --amp: 76%;
+}
+
+.contact-editing-wave > i:nth-child(30) {
+  --amp: 18%;
+}
+
+.contact-editing-wave > i:nth-child(31) {
+  --amp: 83%;
+}
+
+.contact-editing-wave > i:nth-child(33),
+.contact-editing-wave > i:nth-child(47) {
+  --amp: 72%;
+}
+
+.contact-editing-wave > i:nth-child(34),
+.contact-editing-wave > i:nth-child(56) {
+  --amp: 41%;
+}
+
+.contact-editing-wave > i:nth-child(36) {
+  --amp: 38%;
+}
+
+.contact-editing-wave > i:nth-child(37),
+.contact-editing-wave > i:nth-child(69) {
+  --amp: 22%;
+}
+
+.contact-editing-wave > i:nth-child(38),
+.contact-editing-wave > i:nth-child(52),
+.contact-editing-wave > i:nth-child(54),
+.contact-editing-wave > i:nth-child(81) {
+  --amp: 17%;
+}
+
+.contact-editing-wave > i:nth-child(44) {
+  --amp: 68%;
+}
+
+.contact-editing-wave > i:nth-child(45),
+.contact-editing-wave > i:nth-child(64) {
+  --amp: 58%;
+}
+
+.contact-editing-wave > i:nth-child(46),
+.contact-editing-wave > i:nth-child(80),
+.contact-editing-wave > i:nth-child(87) {
+  --amp: 57%;
+}
+
+.contact-editing-wave > i:nth-child(51) {
+  --amp: 46%;
+}
+
+.contact-editing-wave > i:nth-child(53) {
+  --amp: 16%;
+}
+
+.contact-editing-wave > i:nth-child(59) {
+  --amp: 24%;
+}
+
+.contact-editing-wave > i:nth-child(60),
+.contact-editing-wave > i:nth-child(91) {
+  --amp: 82%;
+}
+
+.contact-editing-wave > i:nth-child(61) {
+  --amp: 21%;
+}
+
+.contact-editing-wave > i:nth-child(62) {
+  --amp: 79%;
+}
+
+.contact-editing-wave > i:nth-child(63) {
+  --amp: 39%;
+}
+
+.contact-editing-wave > i:nth-child(71) {
+  --amp: 49%;
+}
+
+.contact-editing-wave > i:nth-child(73) {
+  --amp: 65%;
+}
+
+.contact-editing-wave > i:nth-child(75) {
+  --amp: 62%;
+}
+
+.contact-editing-wave > i:nth-child(76) {
+  --amp: 70%;
+}
+
+.contact-editing-wave > i:nth-child(78) {
+  --amp: 73%;
+}
+
+.contact-editing-wave > i:nth-child(82),
+.contact-editing-wave > i:nth-child(85) {
+  --amp: 30%;
+}
+
+.contact-editing-wave > i:nth-child(86) {
+  --amp: 34%;
+}
+
+.contact-editing-wave > i:nth-child(89) {
+  --amp: 78%;
+}
+
+/* =========================================================================
+   14 — Pied de page
+   Les liens sociaux sont ajoutés par script.js si les URL sont renseignées. Les liens légaux restent visibles sur mobile.
+   ========================================================================= */
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: 28px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer .wordmark {
+  color: var(--text);
+}
+
+#social-links {
+  display: flex;
+  gap: 14px;
+}
+
+.footer .footer-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: auto;
+  padding: 0;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* =========================================================================
+   15 — Fenêtre de lecture des vidéos
+   La boîte de dialogue est ouverte par script.js. Le lecteur préserve le format 16:9 ; son iframe est retirée à la fermeture.
+   ========================================================================= */
+
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  width: min(920px,94vw);
+  padding: 22px;
+  max-height: 90vh;
+}
+
+dialog::backdrop {
+  background: #000c;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.dialog-header h2 {
+  font-size: clamp(25px,4vw,36px);
+  letter-spacing: -.04em;
+}
+
+.dialog-header button {
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 8px 12px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+#video-player {
+  aspect-ratio: 16/9;
+  background: #000;
+}
+
+#video-player iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#video-description {
+  margin-top: 15px;
+  color: var(--muted);
+}
+
+#video-external {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* =========================================================================
+   16 — Mentions légales et confidentialité
+   Styles destinés à mentions-legales.html, à conserver même s’ils ne sont pas utilisés par l’index.
+   ========================================================================= */
+
+.legal {
+  max-width: 760px;
+  padding-block: 48px;
+}
+
+.legal h1 {
+  font-size: clamp(40px,8vw,72px);
+  letter-spacing: -.06em;
+}
+
+.legal h2 {
+  font-size: 28px;
+  letter-spacing: -.03em;
+  margin: 36px 0 12px;
+}
+
+.legal p {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.legal a {
+  text-decoration: underline;
+}
+
+.legal mark {
+  background: var(--accent);
+  color: var(--background);
+}
+
+/* =========================================================================
+   17 — Responsive : tablette et smartphone
+   Points de rupture classés du plus large au plus étroit. Les règles spécifiques aux composants restent prioritaires grâce à leurs sélecteurs.
+   ========================================================================= */
+
+@media (max-width:900px) {
+  .shell {
+    width: calc(100% - 48px);
+  }
+  .hero {
+    gap: 25px;
+  }
+  nav {
+    gap: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(65px,11vw,120px);
+  }
+  .method ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .method .method-steps {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width:850px) {
+  #realisations .section-head,
+  #prestations .section-head {
+    display: block;
+  }
+  #realisations .section-head p,
+  #prestations .section-head p {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width:650px) {
+  .shell {
+    width: calc(100% - 36px);
+  }
+  .nav {
+    min-height: 67px;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+    padding: 12px 0 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  nav.open {
+    display: flex;
+  }
+  .nav-contact {
+    text-align: center;
+  }
+  .hero {
+    padding-block: 54px 48px;
+    display: block;
+  }
+  .hero-name {
+    margin-bottom: 15px;
+  }
+  .hero h1 {
+    font-size: clamp(62px,15.5vw,110px);
+  }
+  .hero-bottom {
+    margin-top: 26px;
+  }
+  .hero-graphic {
+    margin-top: 30px;
+    max-width: 340px;
+  }
+  .frame {
+    aspect-ratio: 1.7;
+  }
+  .section {
+    padding-block: 48px;
+  }
+  .section-head {
+    display: block;
+    margin-bottom: 25px;
+  }
+  .section-head p {
+    margin-top: 12px;
+  }
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .services {
+    grid-template-columns: 1fr;
+  }
+  .services article:nth-child(even) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .method ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .about {
+    display: block;
+  }
+  .about h2 {
+    margin-bottom: 24px;
+  }
+  .contact {
+    display: block;
+    padding-block: 48px;
+  }
+  .contact-links {
+    margin-top: 25px;
+  }
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dialog-header h2 {
+    line-height: 1.05;
+  }
+  .contact-form {
+    margin-top: 30px;
+    max-width: none;
+  }
+  .contact-form .form-row {
+    grid-template-columns: 1fr;
+  }
+  .contact-page .contact {
+    padding-block: 48px;
+  }
+  .contact-form .button {
+    justify-self: stretch;
+  }
+  .contact-editing-graphic {
+    margin-top: 30px;
+    max-width: 420px;
+    padding: 13px 15px 16px;
+  }
+  .contact-editing-track {
+    height: 30px;
+  }
+  .contact-editing-track.secondary-track {
+    height: 20px;
+  }
+  .contact-editing-wave {
+    height: 32px;
+  }
+  .contact-editing-playhead {
+    top: 12px;
+    bottom: 10px;
+  }
+  #realisations .projects {
+    gap: 18px;
+  }
+  #realisations .project-info {
+    padding: 11px 13px 0;
+  }
+  #realisations .project-info h3 {
+    font-size: 20px;
+  }
+  #realisations .project-desc {
+    margin: 5px 13px 13px;
+  }
+}
+
+@media (max-width:480px) {
+  .method {
+    margin-top: 40px;
+  }
+  .method .method-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .method .method-steps>li {
+    display: grid;
+    grid-template-columns: 52px minmax(0,1fr);
+    grid-template-rows: auto auto;
+    column-gap: 17px;
+    align-items: center;
+    text-align: left;
+    padding: 17px;
+  }
+  .method .method-icon {
+    grid-column: 1;
+    grid-row: 1/3;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+  }
+  .method .method-steps strong {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-size: 18px;
+  }
+  .method .method-steps li>span {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 5px 0 0;
+    max-width: none;
+  }
   .hero-buttons {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width:380px) {
+  #realisations .section-head p,
+  #prestations .section-head p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================================
+   18 — Animations et préférences d’accessibilité
+   Les personnes qui préfèrent réduire les animations obtiennent une version statique ; les commandes inutiles sont masquées.
+   ========================================================================= */
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero-graphic:hover .frame {
+    border-color: #666;
+  }
+  .hero-graphic:hover .playhead {
+    left: 78%;
+  }
+  .hero-graphic:hover .cut-three {
+    filter: brightness(1.16);
+  }
+  .hero-graphic:hover .timeline:not(.secondary) span:nth-child(2) {
+    background: #d6fa71;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .hero-graphic .frame,
+  .hero-graphic .cut,
+  .hero-graphic .playhead,
+  .hero-graphic .timeline span {
+    transition: none;
+  }
+  .thumbnail img,
+  .play,
+  .project-info h3 {
+    transition: none;
+  }
+  .contact-editing-playhead {
+    animation: none;
+    left: 58%;
+  }
+  .contact-editing-toggle {
+    display: none;
   }
 }
