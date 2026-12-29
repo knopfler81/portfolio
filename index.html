@@ -5,10 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio de Nelly Duclos, monteuse vidéo. Montage à distance pour les créateurs de contenu, les marques et les entreprises.">
   <title>Nelly Duclos — Montage vidéo</title>
+
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="projets.js"></script>
   <script defer src="script.js"></script>
+  <style>
+    /* Formulaire de contact : reprend la charte du portfolio. */
+    .contact.has-form{align-items:flex-start}
+    .contact-intro{flex:1;min-width:0}
+    .contact-form{flex:1;min-width:0;display:grid;gap:17px;width:100%;max-width:570px}
+    .contact-form .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .contact-form label{display:grid;gap:7px;font-size:15px;font-weight:600;min-width:0}
+    .contact-form input,.contact-form select,.contact-form textarea{
+      width:100%;min-width:0;padding:13px 15px;border:1px solid var(--border,#353535);
+      border-radius:0;background:var(--surface,#1b1b1b);color:var(--text,#f5f5f2);
+      font:inherit;font-weight:400;color-scheme:dark;
+    }
+    .contact-form textarea{min-height:145px;resize:vertical}
+    .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{
+      outline:2px solid var(--accent,#c6f04a);outline-offset:2px
+    }
+    .contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted,#b7b7b0);opacity:1}
+    .contact-form .required{color:var(--accent,#c6f04a)}
+    .contact-form .button{justify-self:start}
+    .contact .form-note{font-size:13px;color:var(--muted,#b7b7b0);margin:0;line-height:1.55}
+    .contact-form .form-note a{text-decoration:underline;color:var(--text,#f5f5f2)}
+    .contact.has-form .contact-links[hidden]{display:none}
+    .contact-page{min-height:100vh;display:flex;flex-direction:column}
+    .contact-page main{flex:1;display:flex;align-items:center}
+    .contact-page .contact{border-top:0;padding-block:90px}
+    .contact-page h1{font-size:clamp(44px,6.1vw,76px);line-height:.99;letter-spacing:-.07em}
+    @media(max-width:650px){
+      .contact-form{margin-top:30px;max-width:none}
+      .contact-form .form-row{grid-template-columns:1fr}
+      .contact-page .contact{padding-block:48px}
+      .contact-form .button{justify-self:stretch}
+    }
+    /* Illustration de montage, décorative et sans JavaScript. */
+    .contact-editing-graphic{
+      position:relative;max-width:510px;margin-top:64px;
+      padding:18px 22px 22px;background:#151515;border:1px solid var(--border,#353535);
+      overflow:hidden;isolation:isolate;
+    }
+    .contact-editing-ruler{
+      height:20px;margin-bottom:12px;border-bottom:1px solid #414141;
+      background:repeating-linear-gradient(90deg,#494949 0 1px,transparent 1px 10%);
+      background-size:100% 7px;background-repeat:no-repeat;background-position:bottom;
+    }
+    .contact-editing-track{display:flex;gap:5px;height:40px;margin-bottom:6px}
+    .contact-editing-track i{display:block;min-width:0;background:#333;border:1px solid #414141;position:relative}
+    .contact-editing-track i::after{content:"";position:absolute;left:8px;right:8px;top:7px;height:1px;background:#ffffff20}
+    .contact-editing-track .accent-clip{background:var(--accent,#c6f04a);border-color:var(--accent,#c6f04a)}
+    .contact-editing-track .accent-clip::after{background:#10101033}
+    .contact-editing-track.secondary-track{height:25px}
+    .contact-editing-track.secondary-track i{background:#242424}
+    .contact-editing-wave{height:43px;display:flex;align-items:center;gap:2px;overflow:hidden;padding:0 6px;background:#202020;border:1px solid #383838}
+    .contact-editing-wave i{display:block;flex:1;min-width:1px;height:var(--amp);background:#777}
+    .contact-editing-playhead{position:absolute;top:17px;bottom:15px;left:11%;width:2px;background:var(--accent,#c6f04a);z-index:2;animation:contact-playhead 8s ease-in-out infinite alternate}
+    .contact-editing-playhead::before{content:"";position:absolute;top:0;left:-5px;width:12px;height:9px;background:var(--accent,#c6f04a);clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
+    @keyframes contact-playhead{from{left:11%}to{left:89%}}
+    @media(prefers-reduced-motion:reduce){.contact-editing-playhead{animation:none;left:58%}}
+    @media(max-width:650px){.contact-editing-graphic{margin-top:30px;max-width:420px;padding:13px 15px 16px}.contact-editing-track{height:30px}.contact-editing-track.secondary-track{height:20px}.contact-editing-wave{height:32px}.contact-editing-playhead{top:12px;bottom:10px}}
+    /* Pause accessible : toute la surface de la timeline est cliquable. */
+    .contact-editing-graphic.is-paused .contact-editing-playhead{animation-play-state:paused}
+    .contact-editing-toggle{
+      display:block;position:absolute;inset:0;z-index:3;width:100%;height:100%;
+      background:transparent;border:0;padding:0;cursor:pointer;color:var(--text,#f5f5f2);
+    }
+    .contact-editing-toggle span{
+      position:absolute;right:9px;top:7px;background:#202020;
+      border:1px solid #444;padding:3px 8px;font-size:12px;line-height:1.2;font-weight:600;
+    }
+    .contact-editing-toggle:hover span{border-color:var(--accent,#c6f04a);color:var(--accent,#c6f04a)}
+    .contact-editing-toggle:focus-visible{outline:2px solid var(--accent,#c6f04a);outline-offset:-3px}
+    @media(prefers-reduced-motion:reduce){.contact-editing-toggle{display:none}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -61,16 +133,79 @@
       <h2>À propos<span>.</span></h2>
       <div><p class="lead">Je suis Nelly, monteuse vidéo.</p><p>J’aime construire une histoire à partir d’images, trouver le bon rythme et créer un montage qui respecte l’identité de chaque projet.</p><p>Mon approche mêle narration, montage, habillage visuel et travail du son. Je travaille à distance, en France et à l’international.</p><p class="tools">Premiere Pro · After Effects</p></div>
     </section>
-    <section class="contact shell" id="contact">
-      <div><h2>Parlons de<br>votre projet<span>.</span></h2><p>Chaque vidéo est différente. Décrivez-moi vos besoins pour obtenir un devis personnalisé.</p></div>
-      <div class="contact-links" id="contact-links"></div>
+    <section class="contact shell has-form" id="contact">
+      <div class="contact-intro"><h2>Parlons de<br>votre projet<span>.</span></h2><p>Chaque vidéo est différente. Décrivez-moi vos besoins pour obtenir un devis personnalisé.</p>
+        <div class="contact-editing-graphic">
+          <div class="contact-editing-ruler"></div>
+          <div class="contact-editing-track">
+            <i style="flex:3"></i><i style="flex:4" class="accent-clip"></i><i style="flex:2"></i><i style="flex:1.6"></i>
+          </div>
+          <div class="contact-editing-track secondary-track">
+            <i style="flex:2"></i><i style="flex:1.3"></i><i style="flex:4"></i><i style="flex:3"></i>
+          </div>
+          <div class="contact-editing-wave"><i style="--amp:12%"></i><i style="--amp:81%"></i><i style="--amp:32%"></i><i style="--amp:63%"></i><i style="--amp:40%"></i><i style="--amp:37%"></i><i style="--amp:29%"></i><i style="--amp:15%"></i><i style="--amp:19%"></i><i style="--amp:15%"></i><i style="--amp:48%"></i><i style="--amp:20%"></i><i style="--amp:67%"></i><i style="--amp:43%"></i><i style="--amp:67%"></i><i style="--amp:64%"></i><i style="--amp:51%"></i><i style="--amp:71%"></i><i style="--amp:27%"></i><i style="--amp:59%"></i><i style="--amp:13%"></i><i style="--amp:33%"></i><i style="--amp:14%"></i><i style="--amp:19%"></i><i style="--amp:26%"></i><i style="--amp:36%"></i><i style="--amp:53%"></i><i style="--amp:35%"></i><i style="--amp:76%"></i><i style="--amp:18%"></i><i style="--amp:83%"></i><i style="--amp:27%"></i><i style="--amp:72%"></i><i style="--amp:41%"></i><i style="--amp:48%"></i><i style="--amp:38%"></i><i style="--amp:22%"></i><i style="--amp:17%"></i><i style="--amp:14%"></i><i style="--amp:35%"></i><i style="--amp:15%"></i><i style="--amp:59%"></i><i style="--amp:35%"></i><i style="--amp:68%"></i><i style="--amp:58%"></i><i style="--amp:57%"></i><i style="--amp:72%"></i><i style="--amp:35%"></i><i style="--amp:67%"></i><i style="--amp:14%"></i><i style="--amp:46%"></i><i style="--amp:17%"></i><i style="--amp:16%"></i><i style="--amp:17%"></i><i style="--amp:29%"></i><i style="--amp:41%"></i><i style="--amp:36%"></i><i style="--amp:67%"></i><i style="--amp:24%"></i><i style="--amp:82%"></i><i style="--amp:21%"></i><i style="--amp:79%"></i><i style="--amp:39%"></i><i style="--amp:58%"></i><i style="--amp:43%"></i><i style="--amp:32%"></i><i style="--amp:29%"></i><i style="--amp:13%"></i><i style="--amp:22%"></i><i style="--amp:12%"></i><i style="--amp:49%"></i><i style="--amp:27%"></i><i style="--amp:65%"></i><i style="--amp:51%"></i><i style="--amp:62%"></i><i style="--amp:70%"></i><i style="--amp:43%"></i><i style="--amp:73%"></i><i style="--amp:20%"></i><i style="--amp:57%"></i><i style="--amp:17%"></i><i style="--amp:30%"></i><i style="--amp:13%"></i><i style="--amp:20%"></i><i style="--amp:30%"></i><i style="--amp:34%"></i><i style="--amp:57%"></i><i style="--amp:29%"></i><i style="--amp:78%"></i><i style="--amp:14%"></i><i style="--amp:82%"></i><i style="--amp:35%"></i></div>
+          <div class="contact-editing-playhead" aria-hidden="true"></div>
+          <button type="button" class="contact-editing-toggle" aria-label="Mettre en pause l’animation de la timeline"><span>⏸ Pause</span></button>
+        </div>
+      </div>
+      <form class="contact-form" action="https://formspree.io/f/xwlbywjj" method="POST">
+        <div class="form-row">
+          <label>
+            <span>Nom et prénom <span class="required">*</span></span>
+            <input type="text" name="name" autocomplete="name" placeholder="Votre nom" required>
+          </label>
+          <label>
+            Entreprise / structure
+            <input type="text" name="company" autocomplete="organization" placeholder="Facultatif">
+          </label>
+        </div>
+        <label>
+          <span>Adresse e-mail <span class="required">*</span></span>
+          <input type="email" name="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+        </label>
+        <label>
+          Type de projet
+          <select name="project">
+            <option value="">Sélectionnez une prestation (facultatif)</option>
+            <option>Montage vidéo pour les réseaux sociaux</option>
+            <option>Vidéo promotionnelle</option>
+            <option>Interview / reportage</option>
+            <option>Événementiel / aftermovie</option>
+            <option>Autre projet</option>
+          </select>
+        </label>
+        <label>
+          <span>Votre message <span class="required">*</span></span>
+          <textarea name="message" rows="5" placeholder="Décrivez-moi votre projet, vos besoins, le format souhaité…" required></textarea>
+        </label>
+        <p class="form-note">* Champs obligatoires. Les informations transmises via Formspree servent à répondre à votre demande. <a href="mentions-legales.html#confidentialite">Politique de confidentialité</a>.</p>
+        <button type="submit" class="button">Envoyer mon message</button>
+      </form>
+      <!-- Conservé pour la compatibilité avec le script.js d'origine. -->
+      <div class="contact-links" id="contact-links" hidden></div>
     </section>
   </main>
-  <footer class="shell footer"><a class="wordmark" href="#accueil">nelly<span>.</span>duclos</a><span>© 2026 Nelly Duclos</span><nav class="footer-links" aria-label="Pied de page"><a href="#contact">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a></nav><div id="social-links"></div></footer>
+  <footer class="shell footer"><a class="wordmark" href="#accueil">nelly<span>.</span>duclos</a><span>© 2026 Nelly Duclos</span><nav class="footer-links" aria-label="Pied de page"><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="mentions-legales.html#confidentialite">Confidentialité</a></nav><div id="social-links"></div></footer>
   <dialog id="video-dialog" aria-labelledby="video-title">
     <div class="dialog-header"><h2 id="video-title"></h2><button id="close-video" aria-label="Fermer la vidéo">Fermer ×</button></div>
     <div id="video-player"></div><p id="video-description"></p>
     <a id="video-external" target="_blank" rel="noopener noreferrer">Ouvrir sur la plateforme</a>
   </dialog>
+  <script>
+    (() => {
+      document.querySelectorAll('.contact-editing-graphic').forEach(graphic => {
+        const button = graphic.querySelector('.contact-editing-toggle');
+        if (!button) return;
+        const text = button.querySelector('span');
+        button.addEventListener('click', () => {
+          const paused = graphic.classList.toggle('is-paused');
+          text.textContent = paused ? '▶' : '⏸';
+          button.setAttribute('aria-label', paused
+            ? 'Relancer l’animation de la timeline'
+            : 'Mettre en pause l’animation de la timeline');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
