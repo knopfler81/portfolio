@@ -80,6 +80,84 @@
     .contact-editing-toggle:hover span{border-color:var(--accent,#c6f04a);color:var(--accent,#c6f04a)}
     .contact-editing-toggle:focus-visible{outline:2px solid var(--accent,#c6f04a);outline-offset:-3px}
     @media(prefers-reduced-motion:reduce){.contact-editing-toggle{display:none}}
+    /* Méthode : quatre cartes sobres, sans séparateur vert. */
+    .method{margin-top:62px}
+    .method h3{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.045em}
+    .method .method-steps{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:14px;margin:26px 0 0;padding:0;list-style:none;
+    }
+    .method .method-steps>li{
+      border:1px solid var(--border,#353535);
+      background:var(--surface,#1b1b1b);
+      padding:27px 19px 25px;min-width:0;
+      display:flex;flex-direction:column;align-items:center;text-align:center;
+    }
+    .method .method-icon{
+      display:block;width:72px;height:72px;margin:0 0 17px;
+      color:var(--accent,#c6f04a);flex-shrink:0;
+    }
+    .method .method-steps strong{font-size:20px;line-height:1.2;letter-spacing:-.02em}
+    .method .method-steps li>span{
+      display:block;color:var(--muted,#b7b7b0);font-size:15px;
+      line-height:1.5;margin:9px auto 0;max-width:210px;
+    }
+    @media(max-width:900px){
+      .method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:480px){
+      .method{margin-top:40px}
+      .method .method-steps{grid-template-columns:1fr;gap:10px;margin-top:20px}
+      .method .method-steps>li{
+        display:grid;grid-template-columns:52px minmax(0,1fr);
+        grid-template-rows:auto auto;column-gap:17px;align-items:center;
+        text-align:left;padding:17px;
+      }
+      .method .method-icon{grid-column:1;grid-row:1/3;width:52px;height:52px;margin:0}
+      .method .method-steps strong{grid-column:2;grid-row:1;align-self:end;font-size:18px}
+      .method .method-steps li>span{
+        grid-column:2;grid-row:2;align-self:start;margin:5px 0 0;max-width:none;
+      }
+    }
+    /* Alternance noir / blanc cassé entre les sections. */
+    .section-band-light{
+      background:#f0f0eb;color:#171717;
+      --background:#f0f0eb;--surface:#fafaf7;--text:#171717;
+      --muted:#494943;--border:#d1d1c9;--accent:#171717;
+    }
+    .section-band-light .section{border-top:0}
+    .section-band-light+.section,.section-band-light+.contact{border-top:0}
+    /* Les boutons de lecture restent vert acide sur les miniatures. */
+    .section-band-light .play{background:#c6f04a;color:#101010}
+    .section-band-light .placeholder{color:#f5f5f2}
+    .section-band-light .placeholder small{color:#b7b7b0}
+    /* Réalisations : cartes blanches, textes regroupés et rythme compact. */
+    #realisations .projects{gap:24px 22px;align-items:stretch}
+    #realisations .project{
+      background:#ffffff;border:1px solid #deded9;border-radius:5px;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);min-width:0;
+      display:flex;flex-direction:column;
+    }
+    #realisations .thumbnail{border:0;border-radius:0px;flex-shrink:0}
+    #realisations .project-info{
+      display:block;padding:12px 16px 0;margin:0;
+    }
+    #realisations .project-info h3{
+      color:#171717;font-size:21px;line-height:1.2;letter-spacing:-.035em;margin:0;
+    }
+    #realisations .project-info p{
+      font-size:13px;font-weight:600;line-height:1.35;color:#62625d;margin:4px 0 0;
+    }
+    #realisations .project-desc{
+      margin:6px 16px 15px;max-width:none;
+      color:#494943;font-size:14px;line-height:1.45;
+    }
+    @media(max-width:650px){
+      #realisations .projects{gap:18px}
+      #realisations .project-info{padding:11px 13px 0}
+      #realisations .project-info h3{font-size:20px}
+      #realisations .project-desc{margin:5px 13px 13px}
+    }
   </style>
 </head>
 <body>
@@ -109,6 +187,7 @@
         <div class="timeline secondary"><span></span><span></span><span></span></div>
       </div>
     </section>
+    <div class="section-band-light">
     <section class="section shell" id="realisations">
       <div class="section-head"><h2>Réalisations<span>.</span></h2><p>Une sélection de montages et de projets créatifs.</p></div>
       <div class="filters" id="filters" aria-label="Filtrer les réalisations"></div>
@@ -116,6 +195,7 @@
       <div class="projects" id="projects"></div>
       <noscript>Activez JavaScript pour consulter les réalisations.</noscript>
     </section>
+    </div>
     <section class="section shell" id="prestations">
       <div class="section-head"><h2>Prestations<span>.</span></h2><p>Des vidéos pensées pour le support, le public et le message.</p></div>
       <div class="services">
@@ -125,14 +205,60 @@
         <article><h3>Événementiel & Aftermovies</h3><p>Retranscrire l’énergie, l’ambiance et les moments forts de vos événements.</p></article>
       </div>
       <div class="method">
-        <h3>Comment on travaille ensemble</h3>
-        <ol><li><strong>Le brief</strong><span>Vos objectifs, votre format, votre univers.</span></li><li><strong>Les rushs</strong><span>Vous partagez vos fichiers à distance.</span></li><li><strong>Le montage</strong><span>Une première version et des retours.</span></li><li><strong>La livraison</strong><span>Votre vidéo prête à être diffusée.</span></li></ol>
+        <h3>De votre idée à la vidéo finale.</h3>
+        <ol class="method-steps">
+          <li>
+            <svg class="method-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="11" y="9" width="31" height="46" rx="4"/>
+              <path d="M19 9v46 M8 17h7 M8 26h7 M8 35h7 M8 44h7"/>
+              <path d="M25 19h11 M25 26h11 M25 33h8"/>
+              <path d="M48 18a4 4 0 0 1 8 0v26l-4 8-4-8V18Z M48 24h8 M48 44h8"/>
+            </svg>
+            <strong>Le brief</strong>
+            <span>Vos objectifs, le format et l’univers de votre vidéo.</span>
+          </li>
+          <li>
+            <svg class="method-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="15" width="50" height="34" rx="3"/>
+              <path d="M7 25h50 M7 39h50 M17 15v10 M27 15v10 M37 15v10 M47 15v10 M17 39v10 M27 39v10 M37 39v10 M47 39v10"/>
+              <path d="m29 28 8 4-8 4Z"/>
+            </svg>
+            <strong>Les rushs</strong>
+            <span>Vous me transmettez vos fichiers à distance.</span>
+          </li>
+          <li>
+            <svg class="method-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="10" width="50" height="44" rx="3"/>
+              <path d="M7 20h50 M16 14v2 M24 14v2 M32 14v2 M40 14v2 M48 14v2"/>
+              <rect x="12" y="25" width="16" height="7" rx="1"/><rect x="31" y="25" width="21" height="7" rx="1"/>
+              <rect x="12" y="36" width="24" height="7" rx="1"/><rect x="39" y="36" width="13" height="7" rx="1"/>
+              <path d="M12 48h40"/>
+              <path d="M34 7v50 M30 7h8l-4 5Z" fill="currentColor" stroke="none"/>
+              <path d="M34 12v45"/>
+            </svg>
+            <strong>Le montage</strong>
+            <span>Une première version, puis vos retours.</span>
+          </li>
+          <li>
+            <svg class="method-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M36 9H15a4 4 0 0 0-4 4v38a4 4 0 0 0 4 4h21 M46 35V19L36 9 M36 9v10h10"/>
+              <rect x="18" y="26" width="20" height="15" rx="2"/>
+              <path d="m26 30 6 3.5-6 3.5Z"/>
+              <circle cx="47" cy="47" r="11"/>
+              <path d="m42 47 3.5 3.5 7-7"/>
+            </svg>
+            <strong>La livraison</strong>
+            <span>Votre vidéo finalisée, prête à être diffusée.</span>
+          </li>
+        </ol>
       </div>
     </section>
+    <div class="section-band-light">
     <section class="section shell about" id="apropos">
       <h2>À propos<span>.</span></h2>
       <div><p class="lead">Je suis Nelly, monteuse vidéo.</p><p>J’aime construire une histoire à partir d’images, trouver le bon rythme et créer un montage qui respecte l’identité de chaque projet.</p><p>Mon approche mêle narration, montage, habillage visuel et travail du son. Je travaille à distance, en France et à l’international.</p><p class="tools">Premiere Pro · After Effects</p></div>
     </section>
+    </div>
     <section class="contact shell has-form" id="contact">
       <div class="contact-intro"><h2>Parlons de<br>votre projet<span>.</span></h2><p>Chaque vidéo est différente. Décrivez-moi vos besoins pour obtenir un devis personnalisé.</p>
         <div class="contact-editing-graphic">
@@ -199,7 +325,7 @@
         const text = button.querySelector('span');
         button.addEventListener('click', () => {
           const paused = graphic.classList.toggle('is-paused');
-          text.textContent = paused ? '▶' : '⏸';
+          text.textContent = paused ? '▶ Lecture' : '⏸ Pause';
           button.setAttribute('aria-label', paused
             ? 'Relancer l’animation de la timeline'
             : 'Mettre en pause l’animation de la timeline');
