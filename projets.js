@@ -20,3 +20,4 @@ const portfolio = {
     { title: "Timberland – Packshot", category: "Packshot - Produits", description: "Montage publicitaire mettant en valeur un produit à travers des plans détaillés, des transitions et un rythme adapté aux réseaux sociaux et au e-commerce.", image: "images/timberland.png", video: "https://youtube.com/shorts/qY9mpL5JU3I" },
     { title: "JNS - Automne 2026", category: "After Movie", description: "Montage dynamique d'un événement sportif, combinant plans d'action, rythme soutenu pour captiver le spectateur.", image: "images/jns.png", video: "https://www.youtube.com/watch?v=nlN3sy-8vRk" }
   ]
+};
