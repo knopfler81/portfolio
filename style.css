@@ -413,10 +413,26 @@ nav .nav-contact {
   white-space: nowrap;
 }
 
-.section-band-light {
-  background: #f0f0eb;
+#realisations .section-head h2 {
   color: #171717;
-  --background: #f0f0eb;
+}
+
+#realisations .section-head h2 span {
+  color: #c6f04a;
+}
+
+#apropos h2 {
+  color: #171717;
+}
+
+#apropos h2 span {
+  color: #c6f04a;
+}
+
+.section-band-light {
+  background: #f5f5f5;
+  color: #ffffff;
+  --background: #f5f5f5;
   --surface: #fafaf7;
   --text: #171717;
   --muted: #494943;
@@ -474,7 +490,10 @@ nav .nav-contact {
 }
 
 .filters button:hover {
-  border-color: var(--accent);
+  background: #c6f04a;
+  color: #101010;
+  border-color: #c6f04a;
+  font-weight: 700;
 }
 
 .projects {
@@ -596,6 +615,7 @@ nav .nav-contact {
 #realisations .project {
   background: #ffffff;
   border: 1px solid #deded9;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1754,6 +1774,15 @@ dialog::backdrop {
    ========================================================================= */
 
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .method .method-steps>li {
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .method .method-steps>li:hover,
+  .method .method-steps>li:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+  }
   .hero-graphic:hover .frame {
     border-color: #666;
   }
