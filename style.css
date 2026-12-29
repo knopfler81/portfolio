@@ -371,3 +371,39 @@ dialog::backdrop{background:#000c}
 .contact-editing-wave > i:nth-child(85){--amp:30%}
 .contact-editing-wave > i:nth-child(86){--amp:34%}
 .contact-editing-wave > i:nth-child(89){--amp:78%}
+
+
+.hero-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: fit-content;
+}
+
+.hero-buttons .button {
+  text-align: center;
+}
+
+.hero-buttons .button:first-child:hover {
+  background: #101010;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button-outline {
+  background: #101010;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.button-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #101010;
+}
+
+@media (max-width: 480px) {
+  .hero-buttons {
+    grid-template-columns: 1fr;
+  }
+}
