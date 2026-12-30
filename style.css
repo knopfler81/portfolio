@@ -474,6 +474,10 @@ nav .nav-contact {
   margin-bottom: 25px;
 }
 
+.filters[hidden] {
+  display: none;
+}
+
 .filters button {
   background: transparent;
   color: var(--muted);

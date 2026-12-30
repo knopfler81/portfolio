@@ -33,7 +33,10 @@ $("#close-video").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("click",e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 dialog.addEventListener("close",()=>{player.replaceChildren();if(previousFocus?.isConnected)previousFocus.focus()});
 const items=portfolio.projects;
-const filters=["Tous",...new Set(items.map(p=>p.category))];let current="Tous";
+const categories=[...new Set(items.map(p=>p.category).filter(Boolean))];
+const filters=categories.length?["Tous",...categories]:[];let current="Tous";
+const filterContainer=$("#filters");
+filterContainer.hidden=filters.length===0;
 function draw(){
   const target=$("#projects");target.replaceChildren();const visible=items.filter(p=>current==="Tous"||p.category===current);
   $("#result-count").textContent=visible.length+" réalisations affichées";
@@ -48,7 +51,9 @@ function draw(){
     if(p.image){const img=create("img");img.src=p.image;img.alt="Extrait de "+p.title;img.loading="lazy";img.addEventListener("load",()=>placeholder.remove());img.addEventListener("error",()=>img.remove());thumb.append(img)}
     if(info){const play=create("span","play");play.setAttribute("aria-hidden","true");thumb.append(play)}
     const meta=create("div","project-info"),titles=create("div");
-    titles.append(create("h3","",p.title),create("p","",p.category));meta.append(titles);
+    titles.append(create("h3","",p.title));
+    if(p.category)titles.append(create("p","",p.category));
+    meta.append(titles);
     article.append(thumb,meta,create("p","project-desc",p.description));
     target.append(article);
   });
